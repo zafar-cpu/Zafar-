@@ -1,0 +1,321 @@
+<!-- Save this as index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mohammad Zafar — Portfolio Card</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent1:#6ee7b7;
+      --accent2:#7dd3fc;
+      --muted:#9aa6b2;
+      --glass: rgba(255,255,255,0.03);
+      --radius:16px;
+      --maxw:900px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      background:
+        radial-gradient(800px 400px at 10% 10%, rgba(125,211,252,0.06), transparent 8%),
+        radial-gradient(600px 300px at 90% 85%, rgba(110,231,183,0.04), transparent 6%),
+        var(--bg);
+      color:#e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+      box-sizing:border-box;
+    }
+
+    .container{
+      width:100%;
+      max-width:var(--maxw);
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap:28px;
+      align-items:start;
+    }
+
+    /* Card (left column) */
+    .profile-card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+      position:relative;
+      overflow:hidden;
+      min-height:380px;
+    }
+
+    .avatar {
+      width:92px;
+      height:92px;
+      border-radius:14px;
+      background: linear-gradient(135deg,var(--accent1),var(--accent2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      font-size:34px;
+      color:#012;
+      margin-bottom:14px;
+      box-shadow: 0 6px 18px rgba(125,211,252,0.06);
+    }
+
+    .name {
+      font-size:20px;
+      font-weight:700;
+      margin:0 0 4px 0;
+      letter-spacing:0.2px;
+    }
+    .role { color:var(--muted); font-size:13px; margin:0 0 10px 0; }
+
+    .contact {
+      font-size:13px;
+      color:var(--muted);
+      margin-top:10px;
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    .contact a { color:inherit; text-decoration:none; }
+    .chip {
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:8px 10px;
+      background:var(--glass);
+      border-radius:999px;
+      font-weight:600;
+      font-size:12px;
+      color:var(--accent2);
+      margin-right:8px;
+      margin-top:8px;
+    }
+
+    .stats {
+      display:flex;
+      gap:10px;
+      margin-top:16px;
+      flex-wrap:wrap;
+    }
+
+    /* Right column */
+    .main-card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(0,0,0,0.02));
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow: 0 8px 30px rgba(1,8,23,0.6);
+      min-height:380px;
+    }
+
+    h3 {
+      margin:0 0 10px 0;
+      font-size:16px;
+      letter-spacing:0.2px;
+    }
+    p.lead {
+      margin:0 0 18px 0;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.4;
+    }
+
+    .section { margin-bottom:18px; }
+
+    .skills {
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+    .skill {
+      background: rgba(255,255,255,0.03);
+      padding:8px 10px;
+      border-radius:10px;
+      font-size:13px;
+      color:#dbeafe;
+      box-shadow: 0 2px 8px rgba(2,6,23,0.4);
+    }
+
+    .projects ol { padding-left:18px; margin:6px 0 0 0; color:var(--muted); }
+    .projects li { margin-bottom:10px; }
+    .experience, .education { color:var(--muted); font-size:14px; }
+
+    /* Footer actions */
+    .actions {
+      display:flex;
+      gap:10px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:10px;
+      background:linear-gradient(90deg,var(--accent1),var(--accent2));
+      color:#012;
+      font-weight:700;
+      text-decoration:none;
+      font-size:13px;
+      box-shadow: 0 8px 20px rgba(125,211,252,0.08);
+    }
+    .btn.secondary {
+      background:transparent;
+      color:var(--accent2);
+      border:1px solid rgba(125,211,252,0.08);
+      font-weight:600;
+    }
+
+    /* small screens */
+    @media (max-width:820px){
+      .container{ grid-template-columns: 1fr; }
+      .profile-card{ order:2; }
+      .main-card{ order:1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <!-- Left column: compact profile -->
+    <aside class="profile-card" aria-label="Profile card">
+      <div style="display:flex;align-items:center;gap:14px">
+        <div>
+          <div class="avatar" aria-hidden="true">MZ</div>
+        </div>
+        <div style="flex:1">
+          <h1 class="name">Mohammad Zafar</h1>
+          <div class="role">IT Enthusiast • Programmer • Entrepreneur</div>
+          <div class="chip">C, C++, MySQL</div>
+        </div>
+      </div>
+
+      <div class="contact" style="margin-top:14px">
+        <div><strong>Location</strong> — Naik Nagar, Room No. 63, L.B.S. Marg, Sion, Mumbai, Maharashtra 400022</div>
+        <div><strong>Phone</strong> — <a href="tel:+919867358977">+91 98673 58977</a></div>
+        <div><strong>Email</strong> — <a href="mailto:14mohammadzafar@gmail.com">14mohammadzafar@gmail.com</a></div>
+      </div>
+
+      <div class="stats">
+        <div style="margin-top:12px">
+          <div style="font-size:12px;color:var(--muted)">Experience</div>
+          <div style="font-weight:700">Joyful Enterprise — Entrepreneur (4 yrs)</div>
+        </div>
+
+        <div style="margin-top:12px">
+          <div style="font-size:12px;color:var(--muted)">Education</div>
+          <div style="font-weight:700">HSC — Anjuman-E-Islam College (60%)</div>
+          <div style="font-size:12px;color:var(--muted)">SSC — Chatrapati Shivaji Vidyalaya (50%)</div>
+        </div>
+      </div>
+
+      <div style="position:absolute;right:18px;bottom:18px;font-size:12px;color:var(--muted)">
+        Portfolio Card
+      </div>
+    </aside>
+
+    <!-- Right column: details -->
+    <section class="main-card" aria-label="Details">
+      <div class="section">
+        <h3>Professional Summary</h3>
+        <p class="lead">
+          Ambitious and detail-oriented IT enthusiast with strong foundations in programming (C, C++, MySQL)
+          and analytical decision-making. Experienced running a business and solving operational challenges —
+          eager to apply technical and analytical skills in IT support, software development and technical operations.
+        </p>
+      </div>
+
+      <div class="section">
+        <h3>Skills</h3>
+        <div class="skills" role="list">
+          <div class="skill">C</div>
+          <div class="skill">C++</div>
+          <div class="skill">MySQL</div>
+          <div class="skill">Problem Solving</div>
+          <div class="skill">Debugging</div>
+          <div class="skill">Business Ops</div>
+          <div class="skill">Communication</div>
+          <div class="skill">Analytical Thinking</div>
+        </div>
+      </div>
+
+      <div class="section projects">
+        <h3>Selected Projects</h3>
+        <ol>
+          <li><strong>Student Database Management System</strong> — C++ & MySQL program to store, update and manage student records.</li>
+          <li><strong>Basic Calculator App</strong> — Console-based calculator (C++) implementing arithmetic operations.</li>
+          <li><strong>Inventory Tracking Concept</strong> — Manual inventory model for Joyful Enterprise with potential for digital conversion.</li>
+        </ol>
+      </div>
+
+      <div class="section">
+        <h3>Experience</h3>
+        <div class="experience">
+          <strong>Joyful Enterprise, Dharavi</strong><br/>
+          <em>Entrepreneur — 4 years</em>
+          <ul style="margin:8px 0 0 18px;color:var(--muted)">
+            <li>Managed operations, sales and customer relations.</li>
+            <li>Maintained records and used analytical skills for decision-making.</li>
+            <li>Developed leadership and communication capabilities.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Education</h3>
+        <div class="education">
+          <div><strong>HSC</strong> — Anjuman-E-Islam College of Commerce & Science (2023–2024) — 60%</div>
+          <div style="margin-top:6px"><strong>SSC</strong> — Chatrapati Shivaji Maharaj Vidyalaya, Dharavi (2020–2021) — 50%</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="btn" href="mailto:14mohammadzafar@gmail.com?subject=Opportunity&body=Hi%20Mohammad,%0A%0AI%20saw%20your%20portfolio%20and...">
+          <!-- simple mail icon -->
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 7.333L12 13l9-5.667" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Email
+        </a>
+
+        <a class="btn secondary" href="tel:+919867358977">
+          Call
+        </a>
+
+        <a class="btn secondary" href="#" onclick="downloadResume();return false;">
+          Download Resume
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Attempt to download the uploaded resume if the file is placed next to index.html as Updated_IT_Resume.pdf.
+    function downloadResume(){
+      const path = 'Updated_IT_Resume.pdf'; // if you place your PDF next to this html, this will prompt a download
+      // Try to fetch to confirm it's available
+      fetch(path, { method: 'HEAD' }).then(r=>{
+        if(r.ok){
+          const a = document.createElement('a');
+          a.href = path;
+          a.download = 'Mohammad_Zafar_Resume.pdf';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        } else {
+          alert('Resume file not found locally. If you want the PDF download to work, place "Updated_IT_Resume.pdf" next to this index.html, or edit the path in the script.');
+        }
+      }).catch(()=>{
+        alert('Could not find resume file locally. Place "Updated_IT_Resume.pdf" next to this index.html or host the PDF and replace the path in the script.');
+      });
+    }
+  </script>
+</body>
+</html>
